@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Plumbing Maintenance Reminder</title>
+  <meta name="description" content="Privacy Policy for the Plumbing Maintenance Reminder Chrome extension by Plumbing Brownsville. Reminders are stored locally on your device with zero tracking or data transmission.">
+  <style>
+    :root {
+      --blue-900: #1e3a8a;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --white: #ffffff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--slate-900);
+      background: var(--blue-50);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--blue-200);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--blue-900);
+      font-weight: 700;
+      font-size: 16.5px;
+    }
+
+    .brand img {
+      border-radius: 8px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--slate-700);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nav-link:hover {
+      color: var(--blue-700);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue-700);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-800);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-600));
+      color: var(--white);
+      padding: 40px 0 44px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--blue-100);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--blue-100);
+      font-size: 15.5px;
+      max-width: 680px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--blue-100);
+    }
+
+    .main {
+      padding: 28px 0 48px;
+    }
+
+    .summary-banner {
+      background: var(--white);
+      border: 1px solid var(--blue-200);
+      border-left: 5px solid var(--blue-700);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .summary-banner strong {
+      display: block;
+      color: var(--blue-900);
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .summary-banner p {
+      margin: 0;
+      color: var(--slate-700);
+      font-size: 14.5px;
+    }
+
+    .policy-card {
+      background: var(--white);
+      border: 1px solid var(--blue-200);
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.06);
+    }
+
+    .policy-section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .policy-section:first-child {
+      padding-top: 0;
+    }
+
+    .policy-section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .policy-section h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--blue-900);
+    }
+
+    .policy-section p {
+      margin: 0 0 10px;
+      color: var(--slate-700);
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--slate-700);
+    }
+
+    .policy-section li {
+      margin-bottom: 6px;
+    }
+
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .perm-table th,
+    .perm-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    .perm-table th {
+      background: var(--blue-50);
+      color: var(--blue-900);
+      font-weight: 700;
+    }
+
+    .perm-table code {
+      background: var(--slate-100);
+      color: var(--blue-800);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .policy-card a {
+      color: var(--blue-700);
+      font-weight: 600;
+    }
+
+    .policy-card a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      margin-top: 10px;
+      padding: 16px 18px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      border-radius: 12px;
+    }
+
+    .contact-box p {
+      margin: 0 0 8px;
+    }
+
+    .contact-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      background: var(--blue-900);
+      color: var(--blue-100);
+      padding: 24px 0;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer a {
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .policy-card {
+        padding: 20px 18px;
+      }
+
+      .perm-table,
+      .perm-table thead,
+      .perm-table tbody,
+      .perm-table th,
+      .perm-table td,
+      .perm-table tr {
+        display: block;
+      }
+
+      .perm-table thead {
+        display: none;
+      }
+
+      .perm-table tr {
+        border: 1px solid var(--slate-200);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+
+      .perm-table td {
+        border: none;
+        border-bottom: 1px solid var(--slate-100);
+      }
+
+      .perm-table td:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="src/assets/icons/icon48.png" alt="Plumbing Maintenance Reminder logo" width="32" height="32">
+        <span>Plumbing Maintenance Reminder</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="./index.html">Extension Home</a>
+        <a
+          class="btn btn-primary"
+          href="https://www.theplumbingbrownsville.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Visit Plumbing Brownsville</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="pill">CHROME WEB STORE PRIVACY POLICY</span>
+      <h1>Privacy Policy</h1>
+      <p>How the Plumbing Maintenance Reminder Chrome extension handles your reminders, preferences, and browser permissions.</p>
+      <div class="meta-strip">
+        <span><strong>Extension:</strong> Plumbing Maintenance Reminder (Manifest V3)</span>
+        <span><strong>Brand:</strong> Plumbing Brownsville</span>
+        <span><strong>Effective Date:</strong> December 2, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="summary-banner">
+        <strong>Local-Only Privacy Summary</strong>
+        <p>
+          All maintenance reminders, notes, and notification preferences you create are stored locally on your
+          device using <code>chrome.storage.local</code>. No personal data is collected, tracked, or transmitted
+          to any external server.
+        </p>
+      </div>
+
+      <article class="policy-card">
+        <section class="policy-section" id="introduction">
+          <h2>1. Introduction</h2>
+          <p>
+            This Privacy Policy explains the data practices for the <strong>Plumbing Maintenance Reminder</strong>
+            Google Chrome extension, published in association with <strong>Plumbing Brownsville</strong>
+            (<a href="https://www.theplumbingbrownsville.com/" target="_blank" rel="noopener noreferrer">https://www.theplumbingbrownsville.com/</a>).
+          </p>
+          <p>
+            Plumbing Maintenance Reminder is an independent household utility designed to help you schedule and
+            track routine plumbing tasks—such as water heater flushes, drain cleaning, leak inspections, faucet care,
+            and toilet maintenance—directly inside your browser.
+          </p>
+        </section>
+
+        <section class="policy-section" id="information-collection">
+          <h2>2. Information Collection</h2>
+          <p>
+            Plumbing Maintenance Reminder <strong>does not collect, harvest, or transmit any personal data</strong>.
+            Specifically, the extension does not collect:
+          </p>
+          <ul>
+            <li>Personally identifiable information (such as your name, email address, phone number, or street address).</li>
+            <li>Browsing history, open tabs, visited URLs, search queries, or webpage contents.</li>
+            <li>Device identifiers, IP addresses, location data, analytics, telemetry, or crash beacons.</li>
+          </ul>
+          <p>
+            The extension works completely offline without requiring any user account, login, or website visit.
+          </p>
+        </section>
+
+        <section class="policy-section" id="local-data-storage">
+          <h2>3. Local Data Storage</h2>
+          <p>
+            All task details you enter—including reminder titles, plumbing categories, due dates and times, repeat
+            schedules, priorities, optional notes, completion timestamps, and alert preferences—are stored exclusively
+            on your local device via Google Chrome's <code>chrome.storage.local</code> API.
+          </p>
+          <p>
+            Your data never leaves your browser unless you explicitly choose to export a local JSON backup file from
+            the extension's Options page.
+          </p>
+        </section>
+
+        <section class="policy-section" id="chrome-permissions">
+          <h2>4. Chrome Permissions</h2>
+          <p>
+            In accordance with Chrome Web Store least-privilege guidelines, the extension requests only the minimum
+            three permissions declared in <code>manifest.json</code> and uses zero host permissions:
+          </p>
+          <table class="perm-table">
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Purpose &amp; Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Saves your maintenance reminders and notification preferences locally in <code>chrome.storage.local</code>.</td>
+              </tr>
+              <tr>
+                <td><code>alarms</code></td>
+                <td>Schedules persistent local timers via <code>chrome.alarms</code> so due reminders trigger accurately after service worker sleep or browser restarts.</td>
+              </tr>
+              <tr>
+                <td><code>notifications</code></td>
+                <td>Displays local Chrome desktop notifications when scheduled plumbing tasks become due, including optional Mark Completed and Snooze actions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="policy-section" id="third-party-services">
+          <h2>5. Third-Party Services</h2>
+          <p>
+            The Plumbing Maintenance Reminder extension contains no third-party analytics SDKs, no advertising
+            networks, no remote executable scripts, and no external API requests.
+          </p>
+          <p>
+            Optional buttons and links inside the extension (such as <em>"Visit Plumbing Brownsville"</em> in the
+            popup footer and the <em>About</em> section in Options) open our official business website at
+            <a href="https://www.theplumbingbrownsville.com/" target="_blank" rel="noopener noreferrer">https://www.theplumbingbrownsville.com/</a>
+            in a new browser tab only when clicked by you. If you choose to visit that external website, its own
+            website policies apply.
+          </p>
+        </section>
+
+        <section class="policy-section" id="data-sharing">
+          <h2>6. Data Sharing and Selling</h2>
+          <p>
+            Because the extension does not collect or transmit any user data off your device, we never sell, rent,
+            trade, or share your data with any third party, advertiser, or data broker.
+          </p>
+        </section>
+
+        <section class="policy-section" id="data-security">
+          <h2>7. Data Security and Retention</h2>
+          <p>
+            Your reminder records remain inside Chrome's sandboxed local extension storage on your device for as long
+            as you keep them. You have full control over retention and may edit, delete, clear completed history, or
+            export a local JSON copy at any time. Uninstalling the extension removes its local storage according to
+            Chrome's standard extension lifecycle.
+          </p>
+        </section>
+
+        <section class="policy-section" id="childrens-privacy">
+          <h2>8. Children's Privacy</h2>
+          <p>
+            Plumbing Maintenance Reminder does not knowingly collect personal information from anyone, including
+            children under the age of 13, because no personal data is collected or transmitted by the extension.
+          </p>
+        </section>
+
+        <section class="policy-section" id="policy-updates">
+          <h2>9. Policy Updates</h2>
+          <p>
+            If future updates to the extension change how data or permissions are used, this Privacy Policy will be
+            updated before release and reflected by an updated Effective Date at the top of this page.
+          </p>
+        </section>
+
+        <section class="policy-section" id="contact">
+          <h2>10. Contact Information</h2>
+          <p>
+            If you have questions about this Privacy Policy or the Plumbing Maintenance Reminder extension, please
+            reach out via our official website:
+          </p>
+          <div class="contact-box">
+            <p><strong>Publisher / Brand:</strong> Plumbing Brownsville</p>
+            <p>
+              <strong>Official Website:</strong>
+              <a
+                href="https://www.theplumbingbrownsville.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >https://www.theplumbingbrownsville.com/</a>
+            </p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Plumbing Maintenance Reminder • Local-Only Privacy Architecture</span>
+      <a
+        href="https://www.theplumbingbrownsville.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Visit Plumbing Brownsville</a>
+    </div>
+  </footer>
+</body>
+</html>

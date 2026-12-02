@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; About — Plumbing Maintenance Reminder</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-banner">
+      <div class="banner-inner">
+        <div class="brand-lockup">
+          <img src="../assets/icons/icon48.png" alt="Plumbing Maintenance Reminder icon" width="44" height="44">
+          <div>
+            <h1>Plumbing Maintenance Reminder</h1>
+            <p>Preferences, Local Data Backup &amp; About Plumbing Brownsville</p>
+          </div>
+        </div>
+        <a
+          class="btn btn-white"
+          href="https://www.theplumbingbrownsville.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Plumbing Brownsville
+        </a>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <div id="statusMessage" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- Notification & Alert Preferences -->
+      <section class="panel" aria-labelledby="prefsHeading">
+        <div class="panel-header">
+          <h2 id="prefsHeading">Notification &amp; Alert Preferences</h2>
+          <p>Control how Chrome reminds you about upcoming and overdue household plumbing tasks.</p>
+        </div>
+
+        <form id="settingsForm" class="settings-list">
+          <label class="toggle-row" for="notificationsEnabledInput">
+            <div>
+              <strong>Desktop Notifications</strong>
+              <span>Display a Chrome desktop notification when a plumbing reminder becomes due.</span>
+            </div>
+            <input id="notificationsEnabledInput" type="checkbox">
+          </label>
+
+          <label class="toggle-row" for="notifyOnOverdueStartupInput">
+            <div>
+              <strong>Missed Alert Recovery on Browser Startup</strong>
+              <span>Notify once when Chrome restarts if a reminder came due while your browser was closed.</span>
+            </div>
+            <input id="notifyOnOverdueStartupInput" type="checkbox">
+          </label>
+
+          <label class="toggle-row" for="badgeEnabledInput">
+            <div>
+              <strong>Toolbar Badge Counter</strong>
+              <span>Show the number of overdue plumbing tasks on the extension toolbar icon.</span>
+            </div>
+            <input id="badgeEnabledInput" type="checkbox">
+          </label>
+
+          <div class="field-row">
+            <div>
+              <label for="defaultReminderTimeInput"><strong>Default Reminder Time</strong></label>
+              <span>Used as the pre-filled time when creating new tasks or starter schedules.</span>
+            </div>
+            <input id="defaultReminderTimeInput" type="time" required>
+          </div>
+
+          <div class="panel-actions">
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+            <button id="testNotificationBtn" type="button" class="btn btn-secondary">Send Test Notification</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Backup & Schedule Management -->
+      <section class="panel" aria-labelledby="dataHeading">
+        <div class="panel-header">
+          <h2 id="dataHeading">Schedule &amp; Local Data Management</h2>
+          <p>All reminders are stored locally on your device using <code>chrome.storage.local</code>.</p>
+        </div>
+
+        <div class="summary-pills" id="summaryPills">
+          <div class="pill"><strong id="optUpcoming">0</strong> Upcoming</div>
+          <div class="pill"><strong id="optOverdue">0</strong> Overdue</div>
+          <div class="pill"><strong id="optCompleted">0</strong> Completed</div>
+        </div>
+
+        <div class="action-grid">
+          <button id="seedScheduleBtn" type="button" class="btn btn-secondary">Load Recommended Plumbing Schedule</button>
+          <button id="exportBackupBtn" type="button" class="btn btn-secondary">Export Reminders (JSON)</button>
+          <label class="btn btn-secondary file-label" for="importBackupInput">
+            Import Reminders (JSON)
+            <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button id="clearCompletedBtn" type="button" class="btn btn-danger-outline">Clear Completed History</button>
+        </div>
+      </section>
+
+      <!-- General Maintenance Reference -->
+      <section class="panel" aria-labelledby="tipsHeading">
+        <div class="panel-header">
+          <h2 id="tipsHeading">Household Plumbing Maintenance Guide</h2>
+          <p>Practical preventive habits to help protect pipes, fixtures, and water heaters year-round.</p>
+        </div>
+        <div id="tipsGrid" class="tips-grid"></div>
+      </section>
+
+      <!-- About Plumbing Brownsville -->
+      <section class="panel panel-brand" aria-labelledby="aboutHeading">
+        <div class="panel-header">
+          <h2 id="aboutHeading">About Plumbing Brownsville</h2>
+          <p>Independent household plumbing reminder utility designed for everyday homeowners.</p>
+        </div>
+        <div class="about-body">
+          <p>
+            <strong>Plumbing Maintenance Reminder</strong> helps you track water heater flushes, drain care,
+            leak inspections, faucet descaling, and toilet maintenance directly inside your browser. The extension
+            operates 100% locally—no account, no cloud sync, no tracking, and no website visit required.
+          </p>
+          <p>
+            Need professional plumbing inspection, repair, or local service support? Explore resources on the
+            <a
+              href="https://www.theplumbingbrownsville.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Official Plumbing Website</a>
+            or connect directly with our team.
+          </p>
+          <div class="about-actions">
+            <a
+              class="btn btn-primary"
+              href="https://www.theplumbingbrownsville.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Plumbing Brownsville
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.theplumbingbrownsville.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Learn More About Plumbing Services
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Plumbing Maintenance Reminder • Local-Only Privacy Architecture</span>
+      <a
+        href="https://www.theplumbingbrownsville.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >https://www.theplumbingbrownsville.com/</a>
+    </footer>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

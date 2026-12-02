@@ -1,0 +1,21 @@
+# Dependencies & Node artifacts
+node_modules/
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local test artifacts
+coverage/
+tmp/
+*.log
+
+# Keep release directory tracked, ignore local build zips unless explicitly added
+release/*.zip
+!release/.gitkeep

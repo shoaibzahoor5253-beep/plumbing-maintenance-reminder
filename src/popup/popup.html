@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbing Maintenance Reminder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="../assets/icons/icon48.png" alt="Plumbing Maintenance Reminder logo" class="brand-logo" width="32" height="32">
+        <div class="brand-text">
+          <h1>Plumbing Care</h1>
+          <p>Maintenance &amp; Alerts</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openOptionsBtn" type="button" class="icon-btn" title="Settings &amp; About" aria-label="Open Settings and About">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="openAddBtn" type="button" class="btn btn-white-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section class="stats-strip" aria-label="Reminder summary">
+      <button type="button" class="stat-card" data-jump-tab="upcoming">
+        <span class="stat-value" id="statUpcoming">0</span>
+        <span class="stat-label">Upcoming</span>
+      </button>
+      <button type="button" class="stat-card stat-overdue" data-jump-tab="overdue" id="statOverdueCard">
+        <span class="stat-value" id="statOverdue">0</span>
+        <span class="stat-label">Overdue</span>
+      </button>
+      <button type="button" class="stat-card" data-jump-tab="completed">
+        <span class="stat-value" id="statCompleted">0</span>
+        <span class="stat-label">Completed</span>
+      </button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="Reminder views">
+      <button type="button" role="tab" class="tab-btn active" data-tab="upcoming" aria-selected="true">Upcoming</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="overdue" aria-selected="false">Overdue</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="completed" aria-selected="false">Completed</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="tips" aria-selected="false">Tips</button>
+    </nav>
+
+    <!-- Filter Bar (shown on reminder list tabs) -->
+    <div id="filterBar" class="filter-bar">
+      <label for="categoryFilter" class="sr-only">Filter by category</label>
+      <select id="categoryFilter" class="filter-select" aria-label="Filter reminders by category">
+        <option value="all">All Categories</option>
+        <option value="water_heater">Water Heater</option>
+        <option value="drain">Drain Cleaning</option>
+        <option value="leak">Leak Inspection</option>
+        <option value="faucet">Faucet &amp; Fixture</option>
+        <option value="toilet">Toilet Maintenance</option>
+        <option value="custom">Custom Maintenance</option>
+      </select>
+      <button id="loadPresetBtn" type="button" class="btn-link-sm" title="Add recommended household maintenance schedule">
+        + Starter Schedule
+      </button>
+    </div>
+
+    <!-- Status Toast -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content" id="mainContent">
+      <div id="listContainer" class="list-container"></div>
+    </main>
+
+    <!-- Add / Edit Reminder Modal -->
+    <section id="formModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="formModalTitle">New Maintenance Reminder</h2>
+          <button id="closeModalBtn" type="button" class="icon-btn icon-btn-dark" aria-label="Close form">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form id="reminderForm" class="modal-body" novalidate>
+          <input type="hidden" id="reminderIdInput" value="">
+
+          <div id="quickPresetsRow" class="quick-presets">
+            <span class="presets-label">Quick fill:</span>
+            <div class="preset-chips" id="presetChips"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="titleInput">Task Title <span class="req">*</span></label>
+            <input id="titleInput" type="text" maxlength="100" placeholder="e.g., Flush water heater tank" required>
+            <p class="field-error" id="titleError" hidden></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="categoryInput">Category</label>
+              <select id="categoryInput">
+                <option value="water_heater">Water Heater</option>
+                <option value="drain">Drain Cleaning</option>
+                <option value="leak">Leak Inspection</option>
+                <option value="faucet">Faucet &amp; Fixture</option>
+                <option value="toilet">Toilet Maintenance</option>
+                <option value="custom">Custom Maintenance</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="priorityInput">Priority</label>
+              <select id="priorityInput">
+                <option value="normal">Normal</option>
+                <option value="high">High Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dateInput">Due Date <span class="req">*</span></label>
+              <input id="dateInput" type="date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="timeInput">Time <span class="req">*</span></label>
+              <input id="timeInput" type="time" required>
+            </div>
+          </div>
+          <p class="field-error" id="dateTimeError" hidden></p>
+
+          <div class="form-group">
+            <label for="recurrenceInput">Repeat Schedule</label>
+            <select id="recurrenceInput">
+              <option value="none">One-time</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Every 3 months</option>
+              <option value="biannual">Every 6 months</option>
+              <option value="annual">Yearly</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notesInput">Notes (optional)</label>
+            <textarea id="notesInput" rows="2" maxlength="500" placeholder="Shutoff location, filter size, or checklist notes..."></textarea>
+            <p class="field-error" id="notesError" hidden></p>
+          </div>
+
+          <p class="field-error" id="formError" hidden></p>
+
+          <div class="modal-footer">
+            <button id="cancelModalBtn" type="button" class="btn btn-secondary">Cancel</button>
+            <button id="saveReminderBtn" type="submit" class="btn btn-primary">Save Reminder</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Brand Footer -->
+    <footer class="app-footer">
+      <div class="footer-meta">
+        <span class="footer-badge">100% Local &amp; Private</span>
+        <span class="footer-brand">Plumbing Brownsville</span>
+      </div>
+      <a
+        id="visitWebsiteBtn"
+        class="btn btn-brand"
+        href="https://www.theplumbingbrownsville.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Visit Plumbing Brownsville</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

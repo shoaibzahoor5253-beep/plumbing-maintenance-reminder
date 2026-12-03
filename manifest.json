@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Plumbing Maintenance Reminder",
-  "short_name": "Plumbing Care",
+  "short_name": "Plumb Care",
   "version": "1.0.0",
   "description": "Stay on top of household plumbing maintenance with water heater, drain, leak, faucet, and toilet reminders plus desktop alerts.",
   "icons": {
